@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>برنامج الصرافة - ص. محمد هيثم</title>
+    <style>
+        /* تنسيقات عامة */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5; 
+            margin: 0; 
+            padding: 10px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: 400px; 
+            background: #ffffff; 
+            padding: 20px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            border: 1px solid #ddd;
+        }
+
+        /* تنسيق الرأس والبيانات الشخصية */
+        .header { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            background: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 10px; 
+            border: 1px solid #e9ecef; 
+        }
+
+        .name-title { 
+            color: #333; 
+            font-size: 14px; 
+            font-weight: bold; 
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #25D366;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover { background-color: #1ebc57; }
+
+        .slogan {
+            display: block;
+            margin-top: 10px;
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #ffeeba;
+        }
+
+        /* تنسيق الحقول */
+        .input-group { margin-bottom: 15px; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold; 
+            color: #495057; 
+            font-size: 14px; 
+        }
+
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #ced4da; 
+            border-radius: 8px; 
+            font-size: 18px; 
+            box-sizing: border-box; 
+            text-align: left; 
+            direction: ltr; 
+        }
+        input:focus { border-color: #007bff; outline: none; }
+
+        /* تنسيق الأزرار */
+        .btn-row { display: flex; gap: 10px; margin-top: 20px; }
+
+        button { 
+            padding: 12px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: 0.2s;
+        }
+
+        .btn-calc { 
+            flex: 2; 
+            background-color: #0052cc; 
+            color: white; 
+        }
+        .btn-calc:active { background-color: #003d99; transform: scale(0.98); }
+
+        .btn-reset { 
+            flex: 1; 
+            background-color: #6c757d; 
+            color: white; 
+        }
+        .btn-reset:active { background-color: #5a6268; transform: scale(0.98); }
+
+        /* تنسيق النتائج */
+        .result-box { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background-color: #e7f1ff; 
+            border: 1px solid #b6d4fe; 
+            border-radius: 10px; 
+            display: none; 
+        }
+
+        .result-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 10px; 
+            border-bottom: 1px dashed #b6d4fe; 
+            padding-bottom: 10px;
+        }
+        .result-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .res-label { font-size: 14px; color: #495057; font-weight: bold; }
+        .res-value { font-size: 20px; font-weight: bold; color: #0052cc; }
+        .res-value-old { font-size: 18px; color: #6c757d; }
+
+        /* رسالة الخطأ */
+        .error-msg { 
+            color: #842029; 
+            background-color: #f8d7da; 
+            border: 1px solid #f5c2c7; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-top: 15px; 
+            text-align: center; 
+            font-weight: bold; 
+            display: none; 
+            font-size: 15px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header">
+        <span class="name-title">إعداد ص.محمد هيثم الصيداوي</span>
+        
+        <a href="https://wa.me/971505567640" target="_blank" class="whatsapp-btn">
+            📱 تواصل عبر واتساب: 00971505567640
+        </a>
+
+        <div class="slogan">✨ ودّع خربطة الأصفار.. احسبها صح بثواني!</div>
+    </div>
+
+    <div class="input-group">
+        <label>1️⃣ سعر المنتج بالعملة الجديدة:</label>
+        <input type="number" id="price" placeholder="0" inputmode="decimal" step="any">
+    </div>
+
+    <div class="input-group">
+        <label>2️⃣ المبلغ المدفوع (عملة الجديدة):</label>
+        <input type="number" id="paidNew" placeholder="0" inputmode="decimal" step="any">
+    </div>
+
+    <div class="input-group">
+        <label>3️⃣ المبلغ المدفوع (عملة القديمة):</label>
+        <input type="number" id="paidOld" placeholder="0" inputmode="decimal" step="any">
+    </div>
+
+    <div class="btn-row">
+        <button class="btn-reset" onclick="resetAll()">مسح الخانات 🔄</button>
+        <button class="btn-calc" onclick="doCalculate()">احسب الترجيع ✅</button>
+    </div>
+
+    <div id="errorMsg" class="error-msg"></div>
+
+    <div id="resultBox" class="result-box">
+        <div class="result-row">
+            <span class="res-label">رجع له (بالجديد):</span>
+            <span class="res-value" id="outNew">0</span>
+        </div>
+        <div class="result-row">
+            <span class="res-label">أو ما يعادلها (بالقديم):</span>
+            <span class="res-value-old" id="outOld">0</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // دالة لتنسيق الرقم: تحذف الأصفار الزائدة (1.00 تصبح 1)
+    function cleanNumber(num) {
+        return parseFloat(num.toFixed(2));
+    }
+
+    function doCalculate() {
+        var priceInput = document.getElementById('price').value;
+        var paidNewInput = document.getElementById('paidNew').value;
+        var paidOldInput = document.getElementById('paidOld').value;
+
+        var price = parseFloat(priceInput) || 0;
+        var paidNew = parseFloat(paidNewInput) || 0;
+        var paidOld = parseFloat(paidOldInput) || 0;
+
+        if (price === 0 && paidNew === 0 && paidOld === 0) {
+            return;
+        }
+
+        var resultBox = document.getElementById('resultBox');
+        var errorMsg = document.getElementById('errorMsg');
+
+        var paidOldInNew = paidOld / 100;
+        var totalPaid = paidNew + paidOldInNew;
+
+        // في حال المبلغ ناقص
+        if (totalPaid < price) {
+            resultBox.style.display = 'none';
+            errorMsg.style.display = 'block';
+
+            var diffNew = price - totalPaid;
+            var diffOld = diffNew * 100;
+
+            // عرض المبلغ الناقص بالعملتين مع الجملة المطلوبة
+            errorMsg.innerHTML = 
+                "⚠️ المبلغ غير كافي!<br>" +
+                "باقي عليه: <span style='color:#b02a37'>" + cleanNumber(diffNew) + " ليرة سورية (جديدة)</span><br>" +
+                "أو ما يعادله: <span style='color:#b02a37'>" + Math.round(diffOld) + " ليرة سورية (قديمة)</span>";
+        } else {
+            // المبلغ كافٍ
+            errorMsg.style.display = 'none';
+            resultBox.style.display = 'block';
+
+            var changeNew = totalPaid - price;
+            var changeOld = changeNew * 100;
+
+            document.getElementById('outNew').innerText = cleanNumber(changeNew) + " ليرة سورية";
+            document.getElementById('outOld').innerText = Math.round(changeOld) + " ليرة سورية";
+        }
+    }
+
+    function resetAll() {
+        document.getElementById('price').value = '';
+        document.getElementById('paidNew').value = '';
+        document.getElementById('paidOld').value = '';
+        document.getElementById('resultBox').style.display = 'none';
+        document.getElementById('errorMsg').style.display = 'none';
+        document.getElementById('price').focus();
+    }
+</script>
+
+</body>
+</html>
